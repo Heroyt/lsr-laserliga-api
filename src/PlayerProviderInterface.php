@@ -9,6 +9,9 @@ use Psr\Http\Message\ResponseInterface;
 
 interface PlayerProviderInterface
 {
+    /**
+     * @return PlayerInterface[]
+     */
     public function findPlayersLocal(string $search, bool $includeMail = true): array;
 
     /**
