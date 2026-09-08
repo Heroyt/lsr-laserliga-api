@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\LaserLiga;
@@ -8,21 +9,21 @@ use Psr\Http\Message\ResponseInterface;
 
 interface PlayerProviderInterface
 {
-    public function findPlayersLocal(string $search, bool $includeMail = true) : array;
+    public function findPlayersLocal(string $search, bool $includeMail = true): array;
 
     /**
      * Find players using the public API.
      *
      * @return PlayerInterface[]|null
      */
-    public function findPlayersPublic(string $search, bool $noSave = false) : ?array;
+    public function findPlayersPublic(string $search, bool $noSave = false): ?array;
 
     /**
      * @param  ResponseInterface  $response
      * @param  bool  $noSave
      * @return PlayerInterface[]|null
      */
-    public function getPlayersFromResponse(ResponseInterface $response, bool $noSave = false) : ?array;
+    public function getPlayersFromResponse(ResponseInterface $response, bool $noSave = false): ?array;
 
     /**
      * Parse data from API and return player object.
@@ -35,7 +36,7 @@ interface PlayerProviderInterface
      * @param  bool  $noSave
      * @return PlayerInterface
      */
-    public function getPlayerObjectFromData(LigaPlayerData $data, bool $noSave = false) : PlayerInterface;
+    public function getPlayerObjectFromData(LigaPlayerData $data, bool $noSave = false): PlayerInterface;
 
     /**
      * Find only one player from public API by code
@@ -44,21 +45,21 @@ interface PlayerProviderInterface
      * @param  bool  $noSave
      * @return PlayerInterface|null
      */
-    public function findPublicPlayerByCode(string $code, bool $noSave = false) : ?PlayerInterface;
+    public function findPublicPlayerByCode(string $code, bool $noSave = false): ?PlayerInterface;
 
     /**
      * @return PlayerInterface[]|null
      */
-    public function findAllPublicPlayers(bool $noSave = false) : ?array;
+    public function findAllPublicPlayers(bool $noSave = false): ?array;
 
     /**
      * @param  string[]  $codes
      * @return PlayerInterface[]|null
      */
-    public function findAllPublicPlayersByCodes(array $codes, bool $noSave = false) : ?array;
+    public function findAllPublicPlayersByCodes(array $codes, bool $noSave = false): ?array;
 
     /**
      * @return PlayerInterface[]|null
      */
-    public function findAllPublicPlayersByOldCode(string $code, bool $noSave = false) : ?array;
+    public function findAllPublicPlayersByOldCode(string $code, bool $noSave = false): ?array;
 }

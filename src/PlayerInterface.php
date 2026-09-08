@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\LaserLiga;
@@ -8,7 +9,6 @@ use JsonSerializable;
 
 interface PlayerInterface extends JsonSerializable, ModelInterface
 {
-
     public string $code {
         get;
     }
@@ -22,12 +22,12 @@ interface PlayerInterface extends JsonSerializable, ModelInterface
         get;
     }
 
-    public static function getByCode(string $code) : ?static;
+    public static function getByCode(string $code): ?static;
 
-    public static function validateCode(string $code, PlayerInterface $player, string $propertyPrefix = '') : void;
+    public static function validateCode(string $code, PlayerInterface $player, string $propertyPrefix = ''): void;
 
-    public function validateUniqueCode(string $code) : bool;
+    public function validateUniqueCode(string $code): bool;
 
-    public function getCode() : string;
+    public function getCode(): string;
 
 }

@@ -1,10 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Lsr\LaserLiga\DataObjects\LigaPlayer;
 
-/**
- *
- */
+use DateTimeInterface;
+
 class LigaPlayerData
 {
     public int $id;
@@ -12,7 +13,7 @@ class LigaPlayerData
     public string $code;
     public ?int $arena;
     public string $email;
-    public ?\DateTimeInterface $birthday;
+    public ?DateTimeInterface $birthday;
     public LigaPlayerStats $stats;
     /** @var LigaPlayerConnection[] */
     public array $connections = [];
@@ -21,11 +22,11 @@ class LigaPlayerData
      */
     public ?array $codeHistory = null;
 
-    public function addConnection(LigaPlayerConnection $connection) : void {
+    public function addConnection(LigaPlayerConnection $connection): void {
         $this->connections[] = $connection;
     }
 
-    public function removeConnection(LigaPlayerConnection $connection) : void {
+    public function removeConnection(LigaPlayerConnection $connection): void {
         foreach ($this->connections as $key => $test) {
             if ($test === $connection) {
                 unset($this->connections[$key]);

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Lsr\LaserLiga\Enums;
@@ -11,7 +12,7 @@ use OpenApi\Attributes as OA;
  * @method static ConnectionType|null tryFrom(string $type)
  */
 #[OA\Schema(type:'string')]
-enum ConnectionType : string
+enum ConnectionType: string
 {
     case RFID        = 'rfid';
     case LASER_FORCE = 'laserforce';

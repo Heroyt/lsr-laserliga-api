@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Lsr\LaserLiga\DataObjects\Vests;
 
 use DateTimeImmutable;
